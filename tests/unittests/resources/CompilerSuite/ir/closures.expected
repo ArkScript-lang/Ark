@@ -108,7 +108,7 @@ page_3 (#anonymous (0 arguments) simple closure, 3 instructions)
 	RET 0
 	HALT 0
 
-page_4 (countdown-from (1 argument) function, 5 instructions)
+page_4 (countdown-from (1 argument) mutating function, 5 instructions)
 	STORE 9
 	CAPTURE 9
 	MAKE_CLOSURE 15
