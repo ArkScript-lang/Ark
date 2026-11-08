@@ -17,18 +17,37 @@
 #include <vector>
 #include <utility>
 
+#include <ankerl/unordered_dense.h>
+
 #include <Ark/Compiler/NameResolution/StaticScope.hpp>
 
 namespace Ark::internal
 {
+    enum class QualifyingFailReason
+    {
+        NotInSymbolList,
+        NeedPrefixing
+    };
+
+    struct QualifiedName
+    {
+        struct Match
+        {
+            QualifyingFailReason reason;
+            std::string name;
+        };
+
+        std::optional<std::string> qualified_name;
+        std::vector<Match> alternatives;
+    };
+
     class ScopeResolver
     {
     public:
         /**
          * @brief Create a ScopeResolver
-         * @details Kickstart by create a default global scope
          */
-        ScopeResolver();
+        ScopeResolver() = default;
 
         ScopeResolver(const ScopeResolver&) = delete;
         ScopeResolver& operator=(const ScopeResolver&) = delete;
@@ -47,12 +66,11 @@ namespace Ark::internal
 
         /**
          * @brief Create a new namespace scope
-         * @param name
-         * @param with_prefix
-         * @param is_glob
-         * @param symbols
+         * @param prefix
+         * @param package
+         * @param imports
          */
-        void createNewNamespace(const std::string& name, bool with_prefix, bool is_glob, const std::vector<std::string>& symbols);
+        void createNewNamespace(const std::string& prefix, const std::string& package, const std::vector<Import>& imports);
 
         /**
          * @brief Register a Declaration in the current (last) scope
@@ -93,20 +111,12 @@ namespace Ark::internal
         [[nodiscard]] bool isInScope(const std::string& name) const;
 
         /**
-         * @brief Get a FQN from a variable name in the nearest scope it is declared in
-         *
-         * @param name
-         * @return std::string
-         */
-        [[nodiscard]] std::string getFullyQualifiedNameInNearestScope(const std::string& name) const;
-
-        /**
          * @brief Checks if a name can be fully qualified (allows only unprefixed names to be resolved by glob namespaces or inside their own namespace)
          *
          * @param name
-         * @return std::pair<bool, std::string> if the name can be fully qualified, first element is true ; second element is the FQN
+         * @return std::pair<std::optional<QualifyingFailReason>, std::string> if the name can be fully qualified, first element is nullopt ; second element is the FQN
          */
-        [[nodiscard]] std::pair<bool, std::string> canFullyQualifyName(const std::string& name);
+        [[nodiscard]] std::pair<std::optional<QualifyingFailReason>, std::string> tryFullyQualifyName(const std::string& name) const;
 
         /**
          * @brief Return a non-owning raw pointer to the current scope
@@ -118,8 +128,17 @@ namespace Ark::internal
 
     private:
         std::vector<std::unique_ptr<StaticScope>> m_scopes;
+        ankerl::unordered_dense::map<std::string, std::unique_ptr<StaticScope>> m_saved_scopes;
 
-        [[nodiscard]] std::string currentNamespace() const;
+        [[nodiscard]] StaticScope* currentNamespace() const;
+
+        /**
+         * @brief Get a FQN from a variable name in the nearest scope it is declared in
+         *
+         * @param name
+         * @return QualifiedName
+         */
+        [[nodiscard]] QualifiedName getFullyQualifiedNameInNearestScope(const std::string& name) const;
     };
 }
 

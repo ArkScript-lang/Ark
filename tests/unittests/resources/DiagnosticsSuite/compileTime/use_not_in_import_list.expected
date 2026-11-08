@@ -4,4 +4,4 @@ In file tests/unittests/resources/DiagnosticsSuite/compileTime/use_not_in_import
     3 | (print (abs 2))
       |         ^~~
     4 |
-        Unbound variable "abs". However, it exists in a namespace as "c:abs", did you forget to add it to the symbol list while importing?
+        Unbound variable "abs". Did you forget to add 'abs' when importing 'c', eg `(import c :abs)'? (symbol is visible but not available)

@@ -33,7 +33,7 @@
 # this function will return a closure capturing the number given
 # and modifying its value each time we'll call the closure, returning
 # the new number
-(let countdown-from (fun (number)
+(let countdown-from (fun ((mut number))
   (fun (&number) {
     (set number (- number 1))
     number })))
