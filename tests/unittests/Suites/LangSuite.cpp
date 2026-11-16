@@ -11,27 +11,32 @@ void testResource(Ark::State& state, const bool is_res, const std::string& path,
 {
     using namespace ut;
 
+    bool ok = false;
+
     try
     {
-        const bool ok = mut(state).doFile(is_res ? getResourcePath(path) : path, features);
-        expect(ok) << fatal << "compilation failed";
+        ok = mut(state).doFile(is_res ? getResourcePath(path) : path, features);
+        expect(ok) << "compilation failed";
     }
     catch (const Ark::CodeError&)
     {
-        expect(false) << fatal << "encountered an exception while compiling";
+        expect(false) << "encountered an exception while compiling";
     }
 
-    Ark::VM vm(state);
-    should("return exit code 0") = [&] {
-        expect(mut(vm).run() == 0_i);
-    };
+    if (ok)
+    {
+        Ark::VM vm(state);
+        should("return exit code 0") = [&] {
+            expect(mut(vm).run() == 0_i);
+        };
 
-    should("have no failures") = [&] {
-        const auto failure_count = mut(vm).operator[]("failure_count");
-        expect(failure_count.valueType() == Ark::ValueType::Number &&
-               failure_count.number() == 0.0)
-            << "failure_count = 0\n";
-    };
+        should("have no failures") = [&] {
+            const auto failure_count = mut(vm).operator[]("failure_count");
+            expect(failure_count.valueType() == Ark::ValueType::Number &&
+                   failure_count.number() == 0.0)
+                << "failure_count = 0\n";
+        };
+    }
 }
 
 ut::suite<"Lang"> lang_suite = [] {

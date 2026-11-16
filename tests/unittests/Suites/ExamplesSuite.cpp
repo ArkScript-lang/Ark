@@ -23,20 +23,25 @@ ut::suite<"Examples"> examples_suite = [] {
                 Ark::State state({ lib_path });
                 state.setArgs({});
 
+                bool ok = false;
+
                 try
                 {
-                    const bool ok = mut(state).doFile(path);
-                    expect(ok) << fatal << "compilation failed";
+                    ok = mut(state).doFile(path);
+                    expect(ok) << "compilation failed";
                 }
                 catch (const Ark::CodeError&)
                 {
-                    expect(false) << fatal << "encountered an exception while compiling";
+                    expect(false) << "encountered an exception while compiling";
                 }
 
-                Ark::VM vm(state);
-                should("return exit code 0") = [&] {
-                    expect(mut(vm).run() == 0_i);
-                };
+                if (ok)
+                {
+                    Ark::VM vm(state);
+                    should("return exit code 0") = [&] {
+                        expect(mut(vm).run() == 0_i);
+                    };
+                }
             };
         }
     };
