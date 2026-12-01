@@ -108,8 +108,6 @@ namespace Ark::internal
                                     fmt::format("Can not use a reserved identifier ('{}') as a {} name.", name, keyword == Keyword::Let ? "constant" : "variable"),
                                     CodeErrorContext(node.filename(), node.constList()[1].position()));
 
-                            // todo: maybe we'll have errors here (in the diag tests) because names aren't fully qualified anymore in this first pass
-
                             if (m_scope_resolver.isInScope(name) && keyword == Keyword::Let)
                                 throw CodeError(
                                     fmt::format("MutabilityError: Can not use 'let' to redefine variable `{}'", name),
@@ -404,7 +402,6 @@ namespace Ark::internal
         if (m_language_symbols.contains(name))
             return;
 
-        // todo: maybe we could get rid of the check
         const auto it = std::ranges::find_if(
             m_symbol_nodes,
             [&name](const Node& sym_node) -> bool {
@@ -434,12 +431,10 @@ namespace Ark::internal
         return fmt::format(R"(Unbound variable "{}" (did you mean "{}"?){})", symbol, fqn, add_note ? note_about_prefix : "");
     }
 
-    std::string NameResolutionPass::tryQualifyAndUpdateSymbol(Node& symbol) const
+    void NameResolutionPass::tryQualifyAndUpdateSymbol(Node& symbol)
     {
-        if (m_language_symbols.contains(symbol.string()))
-            return symbol.string();
-        if (mayBeFromPlugin(symbol.string()))
-            return symbol.string();
+        if (m_language_symbols.contains(symbol.string()) || mayBeFromPlugin(symbol.string()))
+            return;
 
         auto [maybe_error, fqn] = m_scope_resolver.tryFullyQualifyName(symbol.string());
 
@@ -475,14 +470,16 @@ namespace Ark::internal
             }
 
             if (m_logger.shouldTrace())
+            {
+                m_logger.debug("AST before error in tryQualifyAndUpdateSymbol");
                 m_ast.debugPrint(std::cout) << '\n';
+            }
 
             throw CodeError(message, CodeErrorContext(symbol.filename(), symbol.position()));
         }
 
         symbol.setString(fqn);
         statIncrementCount(Stats::FullyQualifiedNames);
-        return fqn;
     }
 
     void NameResolutionPass::checkForUndefinedSymbol() const

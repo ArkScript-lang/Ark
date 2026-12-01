@@ -125,7 +125,7 @@ namespace Ark::internal
 
     private:
         std::string m_namespace;  ///< Prefix for the namespace, eg egg
-        std::string m_package;  ///< Complete package name, eg foo.bar.egg
+        std::string m_package;    ///< Complete package name, eg foo.bar.egg
         std::vector<Import> m_imports;
         std::unordered_set<Declaration> m_vars {};
     };

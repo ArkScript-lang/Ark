@@ -100,7 +100,7 @@ namespace Ark::internal
          */
         [[nodiscard]] bool mayBeFromPlugin(const std::string& name) const noexcept;
 
-        std::string tryQualifyAndUpdateSymbol(Node& symbol) const;
+        void tryQualifyAndUpdateSymbol(Node& symbol);
 
         /**
          * @brief Checks for undefined symbols, not present in the defined symbols table

@@ -82,12 +82,14 @@ namespace Ark::internal
                 if (import_list[i].package == package)
                     continue;
 
-                // todo: this might fail on unknown imports?
-                std::vector<Import> indirect_imports = m_package_to_imports[import_list[i].package];
-                std::erase_if(indirect_imports, [&import_list](const Import& import) -> bool {
-                    return std::ranges::find(import_list, import) != import_list.end();
-                });
-                std::ranges::copy(indirect_imports, std::back_inserter(import_list));
+                if (auto it = m_package_to_imports.find(import_list[i].package); it != m_package_to_imports.end())
+                {
+                    std::vector<Import> indirect_imports = it->second;
+                    std::erase_if(indirect_imports, [&import_list](const Import& import) -> bool {
+                        return std::ranges::find(import_list, import) != import_list.end();
+                    });
+                    std::ranges::copy(indirect_imports, std::back_inserter(import_list));
+                }
             }
 
             m_package_to_imports[package] = import_list;
