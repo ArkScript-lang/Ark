@@ -8,6 +8,9 @@
 ### Added
 
 ### Changed
+- import solver tracks imports per file, to be used later by the name resolution pass
+- C++ unittests now keep running even when ArkScript code can't compile, so that we can have a complete picture of the failing tests
+- name resolution isn't based on import order any more (GitHub issue #712)
 
 ### Removed
 
