@@ -217,4 +217,40 @@ ut::suite<"NameResolution"> name_resolution_suite = [] {
             expect(a_ok.valueType() == Ark::ValueType::True) << "(and (= forEach \"b\") (= c:forEach \"c\") (= b:forEach \"b\"))\n";
         };
     };
+
+    "[importing a name as glob that could match a further prefixed namespace]"_test = [] {
+        Ark::State state({ lib_path });
+
+        should("compile the resource without any error") = [&] {
+            expect(mut(state).doFile(getResourcePath("NameResolutionSuite/shadowing_import_sym_and_glob/a.ark")));
+        };
+
+        Ark::VM vm(state);
+        should("return exit code 0") = [&] {
+            expect(mut(vm).run() == 0_i);
+        };
+
+        should("resolve symbols from all namespaces without generating bad fully qualified names") = [&] {
+            const auto a_ok = mut(vm).operator[]("ok");
+            expect(a_ok.valueType() == Ark::ValueType::True) << "(and (= max c:max) (= max \"c:max\"))\n";
+        };
+    };
+
+    "[importing a name as glob that could match a previous prefixed namespace]"_test = [] {
+        Ark::State state({ lib_path });
+
+        should("compile the resource without any error") = [&] {
+            expect(mut(state).doFile(getResourcePath("NameResolutionSuite/shadowing_import_sym_and_glob_swapped/a.ark")));
+        };
+
+        Ark::VM vm(state);
+        should("return exit code 0") = [&] {
+            expect(mut(vm).run() == 0_i);
+        };
+
+        should("resolve symbols from all namespaces without generating bad fully qualified names") = [&] {
+            const auto a_ok = mut(vm).operator[]("ok");
+            expect(a_ok.valueType() == Ark::ValueType::True) << "(and (= max c:max) (= max \"c:max\"))\n";
+        };
+    };
 };

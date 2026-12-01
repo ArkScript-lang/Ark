@@ -1,0 +1,6 @@
+(import b)
+
+(let min "c:min")
+(let max "c:max")
+(let transpose (fun ()
+  (format "min called from c:transpose: {}" min)))
