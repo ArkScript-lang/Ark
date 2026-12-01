@@ -3,14 +3,15 @@
 #include <Ark/Constants.hpp>
 #include <Ark/Utils/Files.hpp>
 #include <Ark/Compiler/Welder.hpp>
+#include <Ark/Compiler/BytecodeReader.hpp>
 
 #ifdef _MSC_VER
 #    pragma warning(push)
 #    pragma warning(disable : 4996)
 #endif
 
+#include <ranges>
 #include <Proxy/Picosha2.hpp>
-#include <Ark/Compiler/BytecodeReader.hpp>
 #include <fmt/core.h>
 #include <fmt/color.h>
 
@@ -68,7 +69,7 @@ namespace Ark
         if (stream != nullptr)
             welder.redirectLogsTo(*stream);
 
-        for (const auto& key : m_bound | std::views::keys)
+        for (const auto& key : m_bound | std::ranges::views::keys)
             welder.registerSymbol(key);
 
         if (!welder.computeASTFromFile(file))

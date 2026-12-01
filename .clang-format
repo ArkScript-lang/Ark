@@ -40,7 +40,7 @@ NamespaceIndentation: All
 
 SortIncludes: Never
 
-SpaceInEmptyBlock: false
+SpaceInEmptyBraces: Never
 SpacesBeforeTrailingComments: 2
 
 UseTab: Never

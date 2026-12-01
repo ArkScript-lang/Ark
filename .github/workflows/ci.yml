@@ -52,7 +52,7 @@ jobs:
       - name: Run clang-format style check for C/C++/Protobuf programs.
         uses: jidicula/clang-format-action@6cd220de46c89139a0365edae93eee8eb30ca8fe  # v4.16.0
         with:
-          clang-format-version: '19'
+          clang-format-version: '23'
           check-path: ${{ matrix.path }}
           fallback-style: 'Mozilla' # optional
 

@@ -44,7 +44,6 @@ namespace Ark::internal
     {
         for (const auto& m_scope : std::ranges::reverse_view(m_scopes))
         {
-            // todo: bfs lookup?
             if (auto maybe = m_scope->get(name, currentNamespace()->prefix()); maybe.has_value())
                 return !maybe.value().is_mutable;
         }
@@ -55,7 +54,6 @@ namespace Ark::internal
     {
         const std::string origin_namespace = currentNamespace()->prefix();
         return std::ranges::any_of(std::ranges::reverse_view(m_scopes), [&name, &origin_namespace](const auto& scope) {
-            // todo: bfs lookup?
             return scope->get(name, origin_namespace).has_value();
         });
     }
@@ -67,8 +65,6 @@ namespace Ark::internal
 
     std::pair<std::optional<QualifyingFailReason>, std::string> ScopeResolver::tryFullyQualifyName(const std::string& name) const
     {
-        // todo: move the error handling of the NameResolutionPass here? -> complicated, probably not worth it
-
         // search in current scope and parent static scopes
         // if nothing, look in other scopes that are in the namespace imports (direct + indirect)
         // filter using the import list (glob, symbols, or prefix)
@@ -124,7 +120,6 @@ namespace Ark::internal
         }
 
         // if we didn't find a FQN for 'name' in the pile of active scopes, try via the import list
-        // todo: put this in a separate method
         if (!res.qualified_name)
         {
             // todo: precompute the queue, given the import list
