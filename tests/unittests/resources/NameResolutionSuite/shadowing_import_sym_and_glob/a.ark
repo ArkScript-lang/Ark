@@ -1,0 +1,6 @@
+(import b :round)
+(import c:*)
+
+# max -> expects c:max
+# c:max -> expects c:max
+(let ok (and (= max c:max) (= max "c:max")))
