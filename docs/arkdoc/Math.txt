@@ -1,4 +1,13 @@
 --#
+* @section
+* @brief This module provides access to common mathematical functions and constants.
+* =details-begin
+* # Builtins
+* The following functions are builtins, working on numbers, available **without** any import.
+* =details-end
+#--
+
+--#
 * @name +
 * @brief Add two or more numbers together
 * @param a number

@@ -1,4 +1,13 @@
 --#
+* @section
+* @brief Dicts in ArkScript are mapping values to arbitrary values.
+* =details-begin
+* # Builtins
+* The following functions are builtins, working on dicts, available **without** any import.
+* =details-end
+#--
+
+--#
 * @name empty?
 * @brief Check if a dict is empty
 * @param a dict

@@ -1,7 +1,10 @@
 --#
 * @section
 * @brief Strings represent words, phrases, or just any text you need. They support UTF8 and are very cool.
-* @details The following functions are builtins, working on strings, available **without** any import.
+* =details-begin
+* # Builtins
+* The following functions are builtins, working on strings, available **without** any import.
+* =details-end
 #--
 
 --#

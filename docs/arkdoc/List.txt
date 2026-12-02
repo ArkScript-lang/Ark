@@ -1,7 +1,10 @@
 --#
 * @section
 * @brief Lists in ArkScript are heterogeneous, mutable sequences.
-* @details The following functions are builtins, working on lists, available **without** any import.
+* =details-begin
+* # Builtins
+* The following functions are builtins, working on lists, available **without** any import.
+* =details-end
 #--
 
 --#
